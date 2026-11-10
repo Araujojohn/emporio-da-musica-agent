@@ -38,6 +38,12 @@ def test_a_forged_cookie_does_not_open(client):
     assert client.get("/").status_code == 403
 
 
+def test_a_token_with_an_accent_is_refused_instead_of_crashing(client):
+    assert client.get("/", params={"k": "tokén"}).status_code == 403
+    # HTTP headers travel as latin-1 bytes: b"\xe9" is "é"
+    assert client.get("/", headers={"Cookie": web.ACCESS_COOKIE.encode() + b"=tok\xe9n"}).status_code == 403
+
+
 def test_health_stays_open_for_the_server_check(client):
     assert client.get("/health").status_code == 200
 
