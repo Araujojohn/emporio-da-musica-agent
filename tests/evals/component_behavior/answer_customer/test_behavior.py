@@ -5,7 +5,7 @@ Measured cost of the whole set: see reports/evals.json.
 """
 import pytest
 
-from tests.evals.comportamento.cases import CASES
+from tests.evals.component_behavior.answer_customer.cases import CASES
 from tests.evals.harness import failures, run_case
 
 

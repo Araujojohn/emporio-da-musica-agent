@@ -21,8 +21,8 @@ os.environ["STATE_DIR"] = str(ROOT / "var" / "evals")
 
 from emporio import config, llm  # noqa: E402
 from emporio.policies import PolicyIndex  # noqa: E402
-from tests.evals.comportamento.cases import CASES as BEHAVIOR  # noqa: E402
-from tests.evals.desempenho.cases import CASES as PERFORMANCE  # noqa: E402
+from tests.evals.component_behavior.answer_customer.cases import CASES as BEHAVIOR  # noqa: E402
+from tests.evals.system_benchmark.tasks.cases import CASES as PERFORMANCE  # noqa: E402
 from tests.evals.harness import failures, run_case  # noqa: E402
 from tests.unit.test_retrieval import GOLDEN  # noqa: E402
 

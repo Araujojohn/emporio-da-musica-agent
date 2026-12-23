@@ -6,7 +6,7 @@ The guarantees this project keeps, each with its proof.
 |---|---|---|---|
 | 1 | Every paid call has a reason: it never ran, or what it depends on changed | yes | requests are keyed by hash in `src/emporio/llm.py`; unchanged requests replay |
 | 2 | Recordings are reused: a run with no prompt change is almost free | yes | US$ 0.0006 for the last code-only re-run, `tests/evals/.spend.json` |
-| 3 | No mistake is covered twice by the same path, and no eval tests what code guarantees | yes | `tests/evals/comportamento/cases.py`: rules live in unit tests, evals cover model decisions |
+| 3 | No mistake is covered twice by the same path, and no eval tests what code guarantees | yes | `tests/evals/component_behavior/answer_customer/cases.py`: rules live in unit tests, evals cover model decisions |
 | 4 | Daily eval budget enforced in code | yes | `EVAL_BUDGET_USD_PER_DAY` in `src/emporio/llm.py` |
 | 5 | The mistakes that matter are listed, each with a test | yes | table below |
 | 6 | Each test turns red when its mistake is provoked | yes | `scripts/prove_red.py`, control plus 16 mutations of code; eval checks were seen failing on real runs |

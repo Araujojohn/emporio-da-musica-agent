@@ -100,8 +100,8 @@ The method separates what proves behavior from what measures quality, and it is 
 |---|---|---|---|
 | Unit | `tests/unit/` | Do rules, search, guard and retrieval work? | free |
 | Integration | `tests/integration/` | Do the graph and the real API behave, including limits and failures? | free |
-| Behavior evals | `tests/evals/comportamento/` | Did a change break something? One case for one behavior, checked by code | recorded |
-| Performance evals | `tests/evals/desempenho/` | How well does it handle varied wording? A measurement that never blocks a release | recorded |
+| Behavior evals | `tests/evals/component_behavior/` | Did a change break something? One case for one behavior, checked by code | recorded |
+| Performance evals | `tests/evals/system_benchmark/` | How well does it handle varied wording? A measurement that never blocks a release | recorded |
 
 - **A model answer is paid for once.** Each one is stored by the hash of the exact request (`tests/evals/recordings/`). Unchanged requests replay for free, and a new request in replay mode fails instead of spending. That is why `pytest` needs no key. In total this project spent US$ 0.14 on model calls, about R$ 0.80, across every eval run. The last re-run after a code-only fix cost US$ 0.0006.
 - **The clock is frozen in tests.** A timestamp in the prompt would invalidate every recording.
